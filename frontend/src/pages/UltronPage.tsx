@@ -37,7 +37,7 @@ import { facts, HANDS_NOTE, HANDS_SAID, memoryCommand, memoryList, memoryNote, r
 import { findMacro, macroCommand } from '../lib/macros';
 import { classifyIntent } from '../lib/intent';
 import { CAPABILITIES, PILOT_RULES } from '../lib/capabilities';
-import { frontApp, pilotState, screenText } from '../lib/pilot';
+import { frontApp, screenText } from '../lib/pilot';
 import { formatMemoryBlock } from '../lib/memoryBlock';
 import { JUDGE_RULES, parseJudgement } from '../lib/importance';
 import { logStep, workflowCommand } from '../lib/workflow';
