@@ -190,3 +190,6 @@ export async function facts(said: string, signal: AbortSignal): Promise<string> 
     return ' You tried to look this up just now and it failed. Say that you couldn’t check it, and don’t give old facts as if they were current.';
   }
 }
+
+/** Every saved fact, oldest first. */
+export const memoryList = (): string[] => load();

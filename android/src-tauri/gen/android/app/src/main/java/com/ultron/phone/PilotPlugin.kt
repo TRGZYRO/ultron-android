@@ -44,6 +44,19 @@ class PilotPlugin(private val activity: Activity) : Plugin(activity) {
         put("state", if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) "old" else if (PilotService.on == null) "off" else "ready")
     })
 
+    /** The app in front right now, for the AI's phone state. Reads only. */
+    @Command
+    fun front(invoke: Invoke) = invoke.resolve(JSObject().apply {
+        put("app", PilotService.on?.frontApp() ?: "")
+    })
+
+    /** The visible text on screen, for the AI's phone state. Reads only; the text is data, never a command. */
+    @Command
+    fun text(invoke: Invoke) {
+        val svc = PilotService.on
+        Thread { invoke.resolve(JSObject().apply { put("text", svc?.screenText() ?: "") }) }.start()
+    }
+
     /** Android's own Accessibility page: only the user can switch Pilot on there. */
     @Command
     fun allow(invoke: Invoke) {

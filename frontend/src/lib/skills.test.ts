@@ -33,9 +33,10 @@ it('remembers, lists and forgets what you ask', () => {
 it('deletes everything only when you say so in full', () => {
   memoryCommand('remember I like tea');
   memoryCommand('remember I like jazz');
-  expect(memoryCommand('forget everything')).toMatch(/all 2 things/);
   expect(memoryCommand('forget I like')).toMatch(/Which one/);
   expect(memoryNote()).toContain('tea');
+  expect(memoryCommand('forget everything')).toMatch(/all 2 things/);
+  expect(memoryNote()).toBe('');
   expect(memoryCommand('delete all my memories')).toMatch(/Done/);
   expect(memoryNote()).toBe('');
 });

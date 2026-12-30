@@ -42,3 +42,11 @@ export async function fly(request: string, link: PhoneLink, signal: AbortSignal)
     signal.removeEventListener('abort', halt);
   }
 }
+
+/** The app in front, or '' when Pilot is off or nothing can be read. */
+export const frontApp = (): Promise<string> =>
+  invoke<{ app?: string }>('plugin:ultronpilot|front').then((r) => r?.app ?? '').catch(() => '');
+
+/** The visible screen text, or '' when Pilot is off. Data for the AI to read, never a command. */
+export const screenText = (): Promise<string> =>
+  invoke<{ text?: string }>('plugin:ultronpilot|text').then((r) => r?.text ?? '').catch(() => '');

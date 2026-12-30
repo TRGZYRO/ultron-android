@@ -999,6 +999,12 @@ class PilotService : AccessibilityService() {
         bar = null
     }
 
+    /** The app in front, by its name. Reads only: never taps and never scrolls. */
+    fun frontApp(): String = rootInActiveWindow?.packageName?.toString()?.let { appName(it) } ?: ""
+
+    /** The visible text of the screen, read only and cut short. */
+    fun screenText(): String = try { read().text.take(1500) } catch (_: Exception) { "" }
+
     companion object {
         const val ROUNDS = 25 // screens looked at per request
         private const val NO_APP = "no app called"

@@ -1,7 +1,16 @@
-import { beforeEach, expect, it } from 'vitest';
+import { beforeEach, expect, it, vi } from 'vitest';
 import { findMacro, macroCommand, stepsOf } from './macros';
 
-beforeEach(() => localStorage.clear());
+// Tests run in Node, which has no localStorage: keep a small stand-in.
+const kept = new Map<string, string>();
+vi.stubGlobal('localStorage', {
+  getItem: (k: string) => kept.get(k) ?? null,
+  setItem: (k: string, v: string) => void kept.set(k, String(v)),
+  removeItem: (k: string) => void kept.delete(k),
+  clear: () => kept.clear(),
+});
+
+beforeEach(() => kept.clear());
 
 it('creates a macro from the spoken words and runs it by name', () => {
   const reply = macroCommand('ultron create a macro with word ultron new method and task is open youtube then search for money making method');
